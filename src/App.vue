@@ -9,7 +9,7 @@ import TemplateMenu from './TemplateMenu.vue'
   <B24App :locale="ru">
     <B24Header>
       <template #left
-        ><RouterLink to="/" class="font-bold">Дело и слово</RouterLink><TemplateMenu
+        ><RouterLink to="/" class="font-bold text-(--ui-color-base-1)">Дело и слово</RouterLink><TemplateMenu
       /></template>
       <template #right
         ><B24ColorModeButton /><B24Button

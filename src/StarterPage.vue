@@ -28,7 +28,7 @@ function confirmIntake() {
 <template>
   <div>
     <B24PageHero
-      :b24ui="{ container: 'py-14 sm:py-20 lg:py-28', title: 'mx-auto max-w-4xl text-balance' }"
+      :b24ui="{ container: 'py-14 sm:py-20 lg:py-28', title: 'mx-auto max-w-4xl text-balance max-[380px]:text-5xl' }"
       title="От запроса до первой консультации"
       description="Приёмная юридического бюро регистрирует обращение, собирает документы и согласует встречу."
       :links="[
