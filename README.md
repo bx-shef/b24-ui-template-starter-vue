@@ -13,26 +13,17 @@ npm ci
 npm run dev
 ```
 
-Для запуска шаблона обязательных переменных окружения нет. 
+Для запуска достаточно Node.js 24. Портал и ключи доступа не требуются.
 
 Порт [Starter Vue от Nuxt UI](https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643) на Vue, Vite и компоненты Bitrix24 UI. Главная повторяет структуру оригинала. В шапке можно выбрать шаблон, переключить тему и открыть исходники. За первым экраном идут шесть возможностей и блок начала разработки.
 
-[Открыть демо](https://starter-vue.templates.bx-shef.by/) · [Установить Bitrix24 UI](https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/)
+[Инструкция по подключению Bitrix24 UI](https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/)
 
 ## Что попробовать
 
 На главной откройте инструкцию кнопкой «Начать работу» или перейдите к исходникам. В меню Starter доступны Vue Dashboard и Vue Chat. В меню «О шаблоне» сохранён [пример приёмной юридического бюро](https://starter-vue.templates.bx-shef.by/mock-first) с интерактивной памяткой.
 
-## Запуск
-
-Node.js 24, Vue и Vite, компоненты Bitrix24 UI. Для демо не нужны токены, портал или персональные данные.
-
-```sh
-npm ci
-npm run dev
-```
-
-Проверка перед публикацией:
+## Проверка и production-сборка
 
 ```sh
 npm run lint
@@ -53,9 +44,9 @@ npm run preview
 
 ## Источники и другие примеры
 
-[Исходный шаблон](https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643) · [Исходный шаблон](https://github.com/bitrix24/starter-b24ui-vue/tree/817746bd9dc548f0fa27887fdf27d44430f05f2a)
+[Исходный шаблон](https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643) · [Пример Bitrix24](https://github.com/bitrix24/starter-b24ui-vue/tree/817746bd9dc548f0fa27887fdf27d44430f05f2a)
 
-[Классная комната](https://starter.templates.bx-shef.by/) · [Лавка заказов](https://dashboard.templates.bx-shef.by/) · [Контур мебели](https://dashboard-vue.templates.bx-shef.by/) · [Смена](https://docs.templates.bx-shef.by/) · [Форма дерева](https://landing.templates.bx-shef.by/) · [Маршрут](https://saas.templates.bx-shef.by/) · [Стол сервиса](https://chat.templates.bx-shef.by/) · [Методическая](https://chat-vue.templates.bx-shef.by/) · [Бригада](https://calendar.templates.bx-shef.by/) · [Практика](https://editor.templates.bx-shef.by/)
+[Starter](https://starter.templates.bx-shef.by/) · [Dashboard](https://dashboard.templates.bx-shef.by/) · [Dashboard vue](https://dashboard-vue.templates.bx-shef.by/) · [Docs](https://docs.templates.bx-shef.by/) · [SaaS](https://saas.templates.bx-shef.by/) · [Chat](https://chat.templates.bx-shef.by/) · [Chat vue](https://chat-vue.templates.bx-shef.by/) · [Calendar](https://calendar.templates.bx-shef.by/) · [Editor](https://editor.templates.bx-shef.by/) · [Landing](https://landing.templates.bx-shef.by/)
 
 [UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Icons](https://b24-icons.bx-shef.by/)
 
