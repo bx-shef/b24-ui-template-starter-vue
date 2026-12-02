@@ -1,9 +1,8 @@
 <script setup lang="ts">
+import { starterIcons } from './utils/starterIcons'
 import { watchEffect } from 'vue'
 import { useColorMode } from '@bxshefby/b24ui-nuxt/composables/color-mode/useColorMode'
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
 import TemplateTools from './components/TemplateTools.vue'
 import TemplateMenu from './TemplateMenu.vue'
 import { sourceUrl } from './utils/starterResources'
@@ -24,12 +23,12 @@ watchEffect(() => {
       </template>
       <template #right>
         <B24ColorModeButton />
-        <B24Button :icon="GitHubIcon" color="air-tertiary-no-accent" aria-label="GitHub" :to="sourceUrl" target="_blank" />
+        <B24Button :icon="starterIcons.github" color="air-tertiary-no-accent" aria-label="GitHub" :to="sourceUrl" target="_blank" />
       </template>
     </B24Header>
 
     <B24Main><RouterView /></B24Main>
-    <B24Separator :icon="Bitrix24Icon" />
+    <B24Separator :icon="starterIcons.brand" />
 
     <B24Footer>
       <template #left>
@@ -37,7 +36,7 @@ watchEffect(() => {
       </template>
       <template #right>
         <TemplateTools />
-        <B24Button :icon="GitHubIcon" color="air-tertiary-no-accent" aria-label="GitHub" :to="sourceUrl" target="_blank" />
+        <B24Button :icon="starterIcons.github" color="air-tertiary-no-accent" aria-label="GitHub" :to="sourceUrl" target="_blank" />
       </template>
     </B24Footer>
   </B24App>

@@ -1,14 +1,7 @@
 <script setup lang="ts">
+import { starterIcons } from '../utils/starterIcons'
 import { computed, ref } from 'vue'
 import { installGuide, sourceUrl, startupCommands } from '../utils/starterResources'
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
-import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
-import PaletteIcon from '@bitrix24/b24icons-vue/outline/PaletteIcon'
-import TaskIcon from '@bitrix24/b24icons-vue/button/TaskIcon'
-import AppsIcon from '@bitrix24/b24icons-vue/solid/AppsIcon'
-import CodeIcon from '@bitrix24/b24icons-vue/common-service/CodeIcon'
-import ShieldCheckedIcon from '@bitrix24/b24icons-vue/outline/ShieldCheckedIcon'
-import ArrowRightLIcon from '@bitrix24/b24icons-vue/outline/ArrowRightLIcon'
 defineOptions({ name: 'IntakePage' })
 
 const checklist = [
@@ -39,7 +32,7 @@ function confirmIntake() {
           label: 'Открыть памятку',
           to: '#intake',
           color: 'air-primary',
-          icon: ArrowRightLIcon
+          icon: starterIcons.arrow
         },
         {
           label: 'Установка Bitrix24 UI в Vue',
@@ -52,7 +45,7 @@ function confirmIntake() {
           to: sourceUrl,
           target: '_blank',
           color: 'air-tertiary-no-accent',
-          icon: GitHubIcon
+          icon: starterIcons.github
         }
       ]"
     />
@@ -63,32 +56,32 @@ function confirmIntake() {
       description="Шесть шагов приёмной от первого звонка до передачи дела юристу."
       :features="[
         {
-          icon: RocketIcon,
+          icon: starterIcons.rocket,
           title: 'Принять обращение',
           description: 'Запишите имя и контакт доверителя в карточку обращения.'
         },
         {
-          icon: PaletteIcon,
+          icon: starterIcons.palette,
           title: 'Описать вопрос',
           description: 'Уточните предмет спора и желаемый результат консультации.'
         },
         {
-          icon: TaskIcon,
+          icon: starterIcons.task,
           title: 'Проверить сроки',
           description: 'Отметьте дату заседания или срок ответа на претензию.'
         },
         {
-          icon: AppsIcon,
+          icon: starterIcons.apps,
           title: 'Собрать документы',
           description: 'Приложите договор, акты и переписку по делу.'
         },
         {
-          icon: CodeIcon,
+          icon: starterIcons.code,
           title: 'Назначить юриста',
           description: 'Выберите специалиста по профилю обращения.'
         },
         {
-          icon: ShieldCheckedIcon,
+          icon: starterIcons.shield,
           title: 'Согласовать встречу',
           description: 'Подтвердите время и отправьте доверителю список документов.'
         }
@@ -150,7 +143,7 @@ function confirmIntake() {
             to: sourceUrl,
             target: '_blank',
             color: 'air-secondary',
-            icon: GitHubIcon
+            icon: starterIcons.github
           }
         ]"
       >

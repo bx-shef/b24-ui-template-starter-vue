@@ -1,12 +1,5 @@
 <script setup lang="ts">
-import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
-import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
-import PaletteIcon from '@bitrix24/b24icons-vue/outline/PaletteIcon'
-import TaskIcon from '@bitrix24/b24icons-vue/button/TaskIcon'
-import AppsIcon from '@bitrix24/b24icons-vue/solid/AppsIcon'
-import CodeIcon from '@bitrix24/b24icons-vue/common-service/CodeIcon'
-import ShieldCheckedIcon from '@bitrix24/b24icons-vue/outline/ShieldCheckedIcon'
-import ArrowRightLIcon from '@bitrix24/b24icons-vue/outline/ArrowRightLIcon'
+import { starterIcons } from '../utils/starterIcons'
 import { installGuide, sourceUrl } from '../utils/starterResources'
 
 defineOptions({ name: 'StarterPage' })
@@ -21,7 +14,7 @@ defineOptions({ name: 'StarterPage' })
         label: 'Начать работу',
         to: installGuide,
         target: '_blank',
-        icon: ArrowRightLIcon,
+        icon: starterIcons.arrow,
         b24ui: { leadingIcon: 'order-last' },
         color: 'air-primary',
         size: 'xl'
@@ -29,7 +22,7 @@ defineOptions({ name: 'StarterPage' })
         label: 'Использовать шаблон',
         to: sourceUrl,
         target: '_blank',
-        icon: GitHubIcon,
+        icon: starterIcons.github,
         size: 'xl',
         color: 'air-secondary'
       }]"
@@ -40,27 +33,27 @@ defineOptions({ name: 'StarterPage' })
       title="Всё для современного приложения на Vue"
       description="Шаблон объединяет инструменты сборки и компоненты Bitrix24 UI, с которыми можно сразу приступить к разработке."
       :features="[{
-        icon: RocketIcon,
+        icon: starterIcons.rocket,
         title: 'Готовое окружение',
         description: 'TypeScript, ESLint, Tailwind CSS и Vite уже настроены.'
       }, {
-        icon: PaletteIcon,
+        icon: starterIcons.palette,
         title: 'Единый дизайн',
         description: 'Светлая и тёмная темы, типографика и отступы следуют стилю Bitrix24 UI.'
       }, {
-        icon: TaskIcon,
+        icon: starterIcons.task,
         title: 'Быстрая сборка',
         description: 'Vite обновляет модули во время разработки и оптимизирует код для публикации.'
       }, {
-        icon: AppsIcon,
+        icon: starterIcons.apps,
         title: 'Библиотека компонентов',
         description: 'Формы, навигация и элементы страниц поддерживают адаптивную вёрстку и управление с клавиатуры.'
       }, {
-        icon: CodeIcon,
+        icon: starterIcons.code,
         title: 'Удобная разработка',
         description: 'Компоненты подключаются автоматически. TypeScript проверяет свойства и события.'
       }, {
-        icon: ShieldCheckedIcon,
+        icon: starterIcons.shield,
         title: 'Основа для роста',
         description: 'Vue 3 и Composition API помогают разделить интерфейс на страницы и переиспользуемые компоненты.'
       }]"
@@ -75,14 +68,14 @@ defineOptions({ name: 'StarterPage' })
           label: 'Начать разработку',
           to: installGuide,
           target: '_blank',
-          icon: ArrowRightLIcon,
+          icon: starterIcons.arrow,
           b24ui: { leadingIcon: 'order-last' },
           color: 'air-primary'
         }, {
           label: 'Открыть на GitHub',
           to: sourceUrl,
           target: '_blank',
-          icon: GitHubIcon,
+          icon: starterIcons.github,
           color: 'air-secondary'
         }]"
       />
