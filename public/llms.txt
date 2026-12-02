@@ -1,0 +1,8 @@
+# Стартовый шаблон Vue · Bitrix24 UI
+
+Стартовая страница Vue и Vite с TypeScript. Главная показывает возможности шаблона и ведёт к установке и исходному коду. Дополнительный сценарий юридического бюро доступен отдельно.
+
+- [Стартовая страница](https://starter-vue.templates.bx-shef.by/)
+- [Установка](https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/)
+- [Репозиторий](https://github.com/bx-shef/b24-ui-template-starter-vue)
+- [Приёмная юридического бюро](https://starter-vue.templates.bx-shef.by/mock-first)
