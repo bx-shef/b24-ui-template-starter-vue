@@ -9,7 +9,10 @@ import StarterPage from './StarterPage.vue'
 
 const router = createRouter({
   history: createWebHistory(),
-  routes: [{ path: '/', alias: '/mock-first', component: StarterPage }]
+  routes: [
+    { path: '/', component: StarterPage },
+    { path: '/mock-first', component: StarterPage }
+  ]
 })
 
 createApp(App).use(router).use(b24ui).mount('#app')
