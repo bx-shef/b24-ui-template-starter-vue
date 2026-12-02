@@ -8,7 +8,7 @@ import TemplateMenu from './TemplateMenu.vue'
 </script>
 <template>
   <B24App :locale="ru">
-    <B24Header>
+    <B24Header :toggle="false">
       <template #left
         ><RouterLink to="/" class="font-bold text-(--ui-color-base-1)">Дело и слово</RouterLink><TemplateMenu
       /></template>
