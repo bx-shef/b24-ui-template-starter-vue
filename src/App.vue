@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { sourceUrl } from './utils/starterResources'
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
 import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
@@ -16,7 +17,8 @@ import TemplateMenu from './TemplateMenu.vue'
           :icon="GitHubIcon"
           color="air-tertiary-no-accent"
           aria-label="GitHub"
-          to="https://github.com/bx-shef/b24-ui-template-starter-vue"
+          :to="sourceUrl"
+          target="_blank"
       /></template>
     </B24Header>
     <B24Main><RouterView /></B24Main>
@@ -28,7 +30,8 @@ import TemplateMenu from './TemplateMenu.vue'
           :icon="GitHubIcon"
           color="air-tertiary-no-accent"
           aria-label="GitHub"
-          to="https://github.com/bx-shef/b24-ui-template-starter-vue"
+          :to="sourceUrl"
+          target="_blank"
       /></template>
     </B24Footer>
   </B24App>
