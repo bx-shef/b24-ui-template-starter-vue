@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { installGuide, sourceUrl, startupCommands } from './utils/starterResources'
+import { installGuide, sourceUrl, startupCommands } from '../utils/starterResources'
 import GitHubIcon from '@bitrix24/b24icons-vue/social/GitHubIcon'
 import RocketIcon from '@bitrix24/b24icons-vue/main/RocketIcon'
 import PaletteIcon from '@bitrix24/b24icons-vue/outline/PaletteIcon'
@@ -9,6 +9,8 @@ import AppsIcon from '@bitrix24/b24icons-vue/solid/AppsIcon'
 import CodeIcon from '@bitrix24/b24icons-vue/common-service/CodeIcon'
 import ShieldCheckedIcon from '@bitrix24/b24icons-vue/outline/ShieldCheckedIcon'
 import ArrowRightLIcon from '@bitrix24/b24icons-vue/outline/ArrowRightLIcon'
+defineOptions({ name: 'IntakePage' })
+
 const checklist = [
   'Суть обращения и ожидаемый результат уточнены',
   'Договор и подтверждающие документы собраны',

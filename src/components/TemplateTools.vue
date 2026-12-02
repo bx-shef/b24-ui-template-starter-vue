@@ -9,6 +9,7 @@ const items = computed(() => [
     onSelect: () =>
       document.dispatchEvent(new CustomEvent('template-action', { detail: { name: 'template_open' } }))
   },
+  { label: 'Пример приёмной юриста', to: '/mock-first' },
   { label: 'Акция на монтаж кухни', to: 'https://landing.templates.bx-shef.by/offers' },
   { label: 'Библиотека UI', to: 'https://b24-ui.bx-shef.by/' },
   { label: 'JS SDK', to: 'https://b24-js-sdk.bx-shef.by/' },

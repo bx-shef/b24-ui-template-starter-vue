@@ -1,12 +1,12 @@
-# Дело и слово · От запроса до первой консультации
+# Стартовый шаблон Vue · Bitrix24 UI
 
-Приёмная юридического бюро: зарегистрируйте обращение, соберите документы и согласуйте время консультации.
+Порт [Starter Vue от Nuxt UI](https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643) на Vue, Vite и компоненты Bitrix24 UI. Главная повторяет структуру оригинала. В шапке можно выбрать шаблон, переключить тему и открыть исходники. За первым экраном идут шесть возможностей и блок начала разработки.
 
-[Открыть демо](https://starter-vue.templates.bx-shef.by/) · [Возможность Битрикс24: CRM](https://www.bitrix24.ru/features/crm/)
+[Открыть демо](https://starter-vue.templates.bx-shef.by/) · [Установить Bitrix24 UI](https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/)
 
 ## Что попробовать
 
-Откройте памятку приёма. Проверьте сведения об обращении, комплект документов и сроки. После трёх отметок подтвердите готовность карточки к передаче юристу. Сценарий также доступен по прямой ссылке `/mock-first`.
+На главной откройте инструкцию кнопкой «Начать работу» или перейдите к исходникам. В меню Starter доступны Vue Dashboard и Vue Chat. В меню «О шаблоне» сохранён [пример приёмной юридического бюро](https://starter-vue.templates.bx-shef.by/mock-first) с интерактивной памяткой.
 
 ## Запуск
 
@@ -32,7 +32,7 @@ npm run preview
 
 [Вся страница на компьютере](screenshots/desktop-full.png) · [Вся страница на телефоне](screenshots/mobile-full.png)
 
-![От запроса до первой консультации](screenshots/desktop.png)
+![Стартовый шаблон Vue](screenshots/desktop.png)
 
 [Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://starter-vue.templates.bx-shef.by/llms.txt)
 
