@@ -1,4 +1,19 @@
-# Стартовый шаблон Vue · Bitrix24 UI
+# Starter Vue · Битрикс24 UI
+
+[![Starter Vue — готовый шаблон приложения](screenshots/readme-cover.webp)](https://starter-vue.templates.bx-shef.by/)
+
+![Vue + Vite](https://img.shields.io/badge/Vue%20%2B%20Vite-TypeScript-4B3CD0) ![Node.js](https://img.shields.io/badge/Node.js-24-4B3CD0) [![MIT](https://img.shields.io/badge/license-MIT-4B3CD0)](LICENSE)
+
+[Открыть демо](https://starter-vue.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643)
+
+```sh
+git clone https://github.com/bx-shef/b24-ui-template-starter-vue.git
+cd b24-ui-template-starter-vue
+npm ci
+npm run dev
+```
+
+Для запуска шаблона обязательных переменных окружения нет. 
 
 Порт [Starter Vue от Nuxt UI](https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643) на Vue, Vite и компоненты Bitrix24 UI. Главная повторяет структуру оригинала. В шапке можно выбрать шаблон, переключить тему и открыть исходники. За первым экраном идут шесть возможностей и блок начала разработки.
 
