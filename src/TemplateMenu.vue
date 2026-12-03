@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 const items = [
-  { label: 'Starter Vue', to: '/', checked: true, type: 'checkbox' as const },
+  { label: 'Starter Vue', checked: true, type: 'checkbox' as const, onSelect: () => router.push('/') },
   { label: 'Dashboard Vue', to: 'https://dashboard-vue.templates.bx-shef.by/' },
   { label: 'Chat Vue', to: 'https://chat-vue.templates.bx-shef.by/' }
 ]

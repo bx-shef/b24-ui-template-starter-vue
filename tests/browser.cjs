@@ -30,6 +30,13 @@ async function verify(browser, width, colorScheme) {
     await page.getByRole('menuitem', { name: 'Chat Vue' }).waitFor()
     await page.keyboard.press('Escape')
     assert.equal(await page.locator('#features [data-slot=features] > li').count(), 6)
+    const fork = page.getByRole('link', { name: 'Создать форк', exact: true })
+    assert.equal(await fork.getAttribute('href'), 'https://github.com/bx-shef/b24-ui-template-starter-vue/fork')
+    assert.equal(await fork.getAttribute('target'), '_blank')
+    await visit('/mock-first')
+    await page.getByRole('button', { name: 'Шаблоны Vue' }).click()
+    await page.getByRole('menuitemcheckbox', { name: 'Starter Vue' }).click()
+    await page.waitForURL(base + '/')
     assert.deepEqual(errors, [])
     console.log('PASS', width, colorScheme)
   } finally {
