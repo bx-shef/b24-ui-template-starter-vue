@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { starterIcons } from '../utils/starterIcons'
-import { installGuide, sourceUrl } from '../utils/starterResources'
+import { forkUrl, installGuide, sourceUrl } from '../utils/starterResources'
 
 defineOptions({ name: 'StarterPage' })
 </script>
@@ -19,8 +19,8 @@ defineOptions({ name: 'StarterPage' })
         color: 'air-primary',
         size: 'xl'
       }, {
-        label: 'Использовать шаблон',
-        to: sourceUrl,
+        label: 'Создать форк',
+        to: forkUrl,
         target: '_blank',
         icon: starterIcons.github,
         size: 'xl',
