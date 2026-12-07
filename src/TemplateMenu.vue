@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { starterIcons } from './utils/starterIcons'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -15,7 +16,7 @@ const items = [
       label="Starter"
       aria-label="Шаблоны Vue"
       color="air-secondary"
-      use-dropdown
+      :trailing-icon="starterIcons.chevron"
       size="xs"
       class="truncate rounded-full font-semibold"
       :b24ui="{ trailingIcon: open ? 'rotate-180 transition-transform' : 'transition-transform' }"
