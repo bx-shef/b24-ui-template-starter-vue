@@ -41,7 +41,7 @@ defineOptions({ name: 'StarterPage' })
         title: 'Единый дизайн',
         description: 'Светлая и тёмная темы, типографика и отступы следуют стилю Bitrix24 UI.'
       }, {
-        icon: starterIcons.task,
+        icon: starterIcons.speed,
         title: 'Быстрая сборка',
         description: 'Vite обновляет модули во время разработки и оптимизирует код для публикации.'
       }, {
