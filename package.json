@@ -31,6 +31,6 @@
     "vue-tsc": "3.3.11"
   },
   "overrides": {
-    "minimatch": "11.0.10"
+    "@bxshefby/icons-json": "$@bxshefby/icons-json"
   }
 }
