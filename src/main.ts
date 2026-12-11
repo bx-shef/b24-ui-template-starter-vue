@@ -15,7 +15,8 @@ const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: StarterPage },
-    { path: '/mock-first', component: () => import('./pages/intake.vue') }
+    { path: '/mock-first', component: () => import('./pages/intake.vue') },
+    { path: '/:pathMatch(.*)*', component: () => import('./pages/not-found.vue') }
   ]
 })
 
