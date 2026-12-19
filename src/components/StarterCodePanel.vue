@@ -28,10 +28,6 @@ async function copy(code: string) {
       size="sm"
       @update:model-value="status = ''"
     >
-      <template #list-trailing>
-        <B24ColorModeButton class="ms-auto shrink-0" />
-      </template>
-
       <template #content="{ item }">
         <pre class="w-full overflow-x-auto rounded-md bg-muted p-3 text-left font-mono text-sm text-label" tabindex="0"><code>{{ item.code }}</code></pre>
         <div class="mt-3 flex flex-wrap items-center gap-2">
