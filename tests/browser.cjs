@@ -21,6 +21,13 @@ async function verify(browser, width, colorScheme) {
       await page.locator('#app:has(*)').waitFor({ state: 'attached' })
     }
     await visit('/')
+    await page.getByRole('button', { name: 'Скопировать команды' }).click()
+    await page.getByRole('status').filter({ hasText: 'Скопировано.' }).waitFor()
+    const copied = await page.evaluate(() => navigator.clipboard.readText())
+    assert.ok(copied.startsWith('git clone https://github.com/bx-shef/'))
+    assert.ok(copied.includes('npm ci\nnpm run dev'))
+    await page.getByRole('tab', { name: 'Пример Vue' }).click()
+    await page.getByRole('button', { name: 'Скопировать пример' }).waitFor()
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
     assert.ok(await page.title())
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
