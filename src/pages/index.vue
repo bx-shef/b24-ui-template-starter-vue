@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import StarterCodePanel from '../components/StarterCodePanel.vue'
 import { starterIcons } from '../utils/starterIcons'
 import { forkUrl, installGuide, sourceUrl } from '../utils/starterResources'
 
@@ -8,6 +9,8 @@ defineOptions({ name: 'StarterPage' })
 <template>
   <div>
     <B24PageHero
+      orientation="horizontal"
+      :b24ui="{ wrapper: 'min-w-0' }"
       title="Стартовый шаблон Vue"
       description="Создавайте быстрые и доступные приложения на Vue с готовыми компонентами Bitrix24 UI."
       :links="[{
@@ -26,7 +29,9 @@ defineOptions({ name: 'StarterPage' })
         size: 'xl',
         color: 'air-secondary'
       }]"
-    />
+    >
+      <StarterCodePanel />
+    </B24PageHero>
 
     <B24PageSection
       id="features"
