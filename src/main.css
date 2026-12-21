@@ -18,3 +18,34 @@
 @theme static {
   --ui-container: 80rem;
 }
+
+body { color: var(--ui-color-base-1); }
+.starter-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  color: var(--ui-color-base-1);
+  font-weight: 700;
+  white-space: nowrap;
+  min-width: 0;
+}
+.starter-brand > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.starter-brand > img, .starter-brand > svg { flex-shrink: 0; }
+.starter-header [data-slot="left"] { min-width: 0; }
+.starter-header [data-slot="right"] { flex-shrink: 0; }
+.starter-footer { color: var(--ui-color-base-1); }
+.starter-header-label { white-space: nowrap; }
+.starter-header [data-slot="container"],
+.starter-main [data-slot="container"],
+.starter-container { max-width: var(--ui-container); }
+@media (max-width: 767px) {
+  .starter-header-label { display: none; }
+  .starter-header [data-slot="right"] { gap: .125rem; }
+}
+@media (max-width: 380px) {
+  .starter-header [data-slot="container"],
+  .starter-main [data-slot="container"],
+  .starter-container { padding-inline: .5rem; }
+  .starter-header [data-slot="left"] { gap: .25rem; }
+  .starter-brand { gap: .25rem; font-size: .875rem; }
+}

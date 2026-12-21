@@ -4,3 +4,7 @@ node_modules/
 dist/
 auto-imports.d.ts
 components.d.ts
+.npm-cache/
+.env
+.env.*
+!.env.example

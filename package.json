@@ -7,6 +7,9 @@
     "node": "^24.0.0"
   },
   "scripts": {
+    "site-files": "node scripts/site-files.mjs",
+    "prebuild": "npm run site-files",
+    "build:pwa": "npm run build && node scripts/pwa.mjs dist",
     "dev": "vite",
     "build": "vite build",
     "typecheck": "vue-tsc --noEmit",

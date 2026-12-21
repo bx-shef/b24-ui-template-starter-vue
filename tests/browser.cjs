@@ -21,16 +21,55 @@ async function verify(browser, width, colorScheme) {
       await page.locator('#app:has(*)').waitFor({ state: 'attached' })
     }
     await visit('/')
+    const themeButton = page.locator('.starter-theme-switch')
+    if (!(await page.locator('html').evaluate((html, theme) => html.classList.contains(theme), colorScheme))) {
+      await themeButton.click()
+    }
+    await page.waitForFunction(theme => document.documentElement.classList.contains(theme), colorScheme)
+    await page.waitForFunction(theme => document.querySelector('meta[name="theme-color"]')?.content === (theme === 'dark' ? '#18181b' : '#ffffff'), colorScheme)
+    await themeButton.click()
+    await page.waitForFunction(theme => document.documentElement.classList.contains(theme === 'dark' ? 'light' : 'dark'), colorScheme)
+    await themeButton.click()
+    await page.waitForFunction(theme => document.documentElement.classList.contains(theme), colorScheme)
     await page.getByRole('button', { name: 'Скопировать команды' }).click()
     await page.getByRole('status').filter({ hasText: 'Скопировано.' }).waitFor()
-    const copied = await page.evaluate(() => navigator.clipboard.readText())
+    await page.getByRole('button', { name: 'Скопировано', exact: true }).waitFor()
+    const copied = (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n')
     assert.ok(copied.startsWith('git clone https://github.com/bx-shef/'))
     assert.ok(copied.includes('npm ci\nnpm run dev'))
     await page.getByRole('tab', { name: 'Пример Vue' }).click()
     await page.getByRole('button', { name: 'Скопировать пример' }).waitFor()
+    await page.getByRole('button', { name: 'Скопировать пример' }).click()
+    await page.getByRole('button', { name: 'Скопировано', exact: true }).waitFor()
+    assert.ok((await page.evaluate(() => navigator.clipboard.readText())).includes('<B24Button'))
+    await page.getByRole('tab', { name: 'Быстрый старт' }).click()
+    await page.getByRole('button', { name: 'Скопировать команды' }).waitFor()
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
-    assert.ok(await page.title())
+    assert.ok((await page.title()).includes('Bitrix24 UI'))
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+    assert.equal(await page.locator('iframe[title="Анонимная статистика демо"]').count(), 0)
+    assert.equal(await page.locator('link[rel="manifest"]').count(), 0)
+    assert.equal(await page.locator('meta[property="og:image"]').count(), 1)
+    assert.equal(await page.locator('link[rel="apple-touch-icon"]').count(), 1)
+    assert.equal(await page.locator('link[rel="canonical"]').count(), 1)
+    assert.equal(await page.locator('meta[name="description"]').count(), 1)
+    await page.getByRole('button', { name: 'О шаблоне' }).click()
+    assert.equal(await page.getByRole('menuitem', { name: /Разрешить статистику/ }).count(), 0)
+    await page.keyboard.press('Escape')
+    await page.getByRole('button', { name: 'Документация', exact: true }).click()
+    await page.getByRole('menuitem', { name: 'REST API', exact: true }).waitFor()
+    await page.keyboard.press('Escape')
+    const aligned = await page.evaluate(() => {
+      const header = document.querySelector('.starter-header [data-slot="container"]')?.getBoundingClientRect()
+      const content = document.querySelector('.starter-main [data-slot="container"]')?.getBoundingClientRect()
+      const footer = document.querySelector('.starter-container')?.getBoundingClientRect()
+      return header && content && footer &&
+        Math.abs(header.left - content.left) <= 1 &&
+        Math.abs(header.right - content.right) <= 1 &&
+        Math.abs(header.left - footer.left) <= 1 &&
+        Math.abs(header.right - footer.right) <= 1
+    })
+    assert.ok(aligned, 'Header, main and footer have the same width')
     await page.keyboard.press('Tab')
     assert.ok(await page.evaluate(() => document.activeElement !== document.body))
     await page.getByRole('button', { name: 'Шаблоны Vue' }).click()
@@ -54,7 +93,7 @@ async function verify(browser, width, colorScheme) {
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   try {
-    for (const width of [390, 1440]) {
+    for (const width of [320, 390, 768, 1440]) {
       for (const theme of ['light', 'dark']) await verify(browser, width, theme)
     }
   } finally {
