@@ -37,6 +37,7 @@ async function verify(browser, width, colorScheme) {
     const prompt = await page.evaluate(() => navigator.clipboard.readText())
     assert.ok(prompt.startsWith('/goal'))
     assert.ok(prompt.includes('AGENTS.md'))
+    assert.ok(prompt.includes('Вайбкод, свой сервер или другой способ'))
     assert.ok(prompt.includes('https://github.com/bx-shef/b24-ui-template-starter-vue'))
     await page.getByRole('tab', { name: 'Быстрый старт' }).click()
     await page.getByRole('button', { name: 'Скопировать команды' }).click()
