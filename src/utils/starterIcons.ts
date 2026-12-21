@@ -1,6 +1,9 @@
 export const starterIcons = {
   github: 'bx24:social-github',
-  brand: 'bx24:file-type-vue',
+  brand: 'bx24:common-service-bitrix24',
+  book: 'bx24:main-open-book',
+  copy: 'bx24:outline-copy',
+  check: 'bx24:outline-check-l',
   rocket: 'bx24:outline-rocket',
   palette: 'bx24:outline-palette',
   speed: 'bx24:outline-stress',

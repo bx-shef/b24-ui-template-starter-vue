@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onUnmounted, ref } from 'vue'
 import { homepageCommands } from '../utils/starterResources'
 
 const snippets = [
@@ -8,12 +8,30 @@ const snippets = [
 ]
 
 const status = ref('')
+const copied = ref(false)
+let timer: ReturnType<typeof setTimeout> | undefined
+let attempt = 0
+
+function reset() {
+  attempt += 1
+  clearTimeout(timer)
+  copied.value = false
+  status.value = ''
+}
+
+onUnmounted(reset)
 
 async function copy(code: string) {
+  reset()
+  const current = attempt
   try {
     await navigator.clipboard.writeText(code)
+    if (current !== attempt) return
+    copied.value = true
     status.value = 'Скопировано.'
+    timer = setTimeout(reset, 2200)
   } catch {
+    if (current !== attempt) return
     status.value = 'Выделите команды и скопируйте их вручную.'
   }
 }
@@ -26,18 +44,18 @@ async function copy(code: string) {
       default-value="setup"
       variant="link"
       size="sm"
-      @update:model-value="status = ''"
+      @update:model-value="reset"
     >
       <template #content="{ item }">
         <pre class="w-full overflow-x-auto rounded-md bg-muted p-3 text-left font-mono text-sm text-label" tabindex="0"><code>{{ item.code }}</code></pre>
         <div class="mt-3 flex flex-wrap items-center gap-2">
           <B24Button
             color="air-secondary"
-            icon="i-bx24-outline-copy"
-            :label="item.value === 'setup' ? 'Скопировать команды' : 'Скопировать пример'"
+            :icon="copied ? 'i-bx24-outline-check-l' : 'i-bx24-outline-copy'"
+            :label="copied ? 'Скопировано' : item.value === 'setup' ? 'Скопировать команды' : 'Скопировать пример'"
             @click="copy(item.code)"
           />
-          <span v-if="status" role="status">{{ status }}</span>
+          <span v-if="status" role="status" :class="{ 'sr-only': copied }">{{ status }}</span>
         </div>
       </template>
     </B24Tabs>

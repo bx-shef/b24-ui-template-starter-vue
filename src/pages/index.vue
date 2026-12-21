@@ -21,14 +21,14 @@ defineOptions({ name: 'StarterPage' })
         b24ui: { leadingIcon: 'order-last' },
         color: 'air-primary',
         size: 'xl'
-      }, {
+      }, ...(forkUrl ? [{
         label: 'Создать форк',
         to: forkUrl,
         target: '_blank',
         icon: starterIcons.github,
-        size: 'xl',
-        color: 'air-secondary'
-      }]"
+        size: 'xl' as const,
+        color: 'air-secondary' as const
+      }] : [])]"
     >
       <StarterCodePanel />
     </B24PageHero>
@@ -76,13 +76,13 @@ defineOptions({ name: 'StarterPage' })
           icon: starterIcons.arrow,
           b24ui: { leadingIcon: 'order-last' },
           color: 'air-primary'
-        }, {
+        }, ...(sourceUrl ? [{
           label: 'Открыть на GitHub',
           to: sourceUrl,
           target: '_blank',
           icon: starterIcons.github,
-          color: 'air-secondary'
-        }]"
+          color: 'air-secondary' as const
+        }] : [])]"
       />
     </B24PageSection>
   </div>

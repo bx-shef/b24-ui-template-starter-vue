@@ -1,0 +1,17 @@
+services:
+  app:
+    image: ${IMAGE:?Set IMAGE in .env}
+    expose: ["8080"]
+    restart: unless-stopped
+    environment:
+      VIRTUAL_HOST: ${DOMAIN:-}
+      VIRTUAL_PORT: "8080"
+      LETSENCRYPT_HOST: ${DOMAIN:-}
+      LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL:-}
+    networks: [proxy]
+    labels:
+      com.centurylinklabs.watchtower.enable: "${WATCHTOWER_ENABLED:-false}"
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-proxy-net}

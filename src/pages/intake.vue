@@ -40,13 +40,13 @@ function confirmIntake() {
           target: '_blank',
           color: 'air-secondary'
         },
-        {
+        ...(sourceUrl ? [{
           label: 'Открыть код',
           to: sourceUrl,
           target: '_blank',
-          color: 'air-tertiary-no-accent',
+          color: 'air-tertiary-no-accent' as const,
           icon: starterIcons.github
-        }
+        }] : [])
       ]"
     />
 
@@ -138,13 +138,13 @@ function confirmIntake() {
             target: '_blank',
             color: 'air-primary'
           },
-          {
+          ...(sourceUrl ? [{
             label: 'Исходный код шаблона',
             to: sourceUrl,
             target: '_blank',
-            color: 'air-secondary',
+            color: 'air-secondary' as const,
             icon: starterIcons.github
-          }
+          }] : [])
         ]"
       >
         <template #body>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { analyticsEnabled, build, hasAnalytics, toggleAnalytics } from '../utils/templateRuntime'
+import { analyticsEnabled, analyticsServices, build, hasAnalytics, toggleAnalytics } from '../utils/templateRuntime'
 
 const items = computed(() => [
   {
@@ -27,7 +27,7 @@ const items = computed(() => [
         {
           label: analyticsEnabled.value
             ? 'Отключить анонимную статистику'
-            : 'Разрешить статистику GA4 / Метрики',
+            : 'Разрешить статистику посещений (' + analyticsServices + ')',
           onSelect: toggleAnalytics
         }
       ]
