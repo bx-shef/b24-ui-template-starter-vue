@@ -5,6 +5,7 @@ dist/
 auto-imports.d.ts
 components.d.ts
 .npm-cache/
+.bitrix-docs/
 .env
 .env.*
 !.env.example
