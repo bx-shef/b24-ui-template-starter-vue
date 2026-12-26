@@ -10,7 +10,7 @@ defineOptions({ name: 'StarterPage' })
   <div>
     <B24PageHero
       orientation="horizontal"
-      :b24ui="{ wrapper: 'min-w-0' }"
+      :b24ui="{ container: 'lg:items-start', wrapper: 'min-w-0' }"
       title="Стартовый шаблон Vue"
       description="Создавайте быстрые и доступные приложения на Vue с готовыми компонентами Bitrix24 UI."
       :links="[{
