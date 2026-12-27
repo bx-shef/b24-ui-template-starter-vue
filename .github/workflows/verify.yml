@@ -36,6 +36,7 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           curl -fsSL --retry 25 --retry-all-errors --retry-delay 1 http://127.0.0.1:4173/ -o /dev/null || { cat "$RUNNER_TEMP/template.log"; exit 1; }
           NODE_PATH="$RUNNER_TEMP/browser/node_modules" node tests/browser.cjs
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" bash tests/deploy.sh
       - name: Опциональная PWA-сборка и офлайн-проверка
         run: |
           set -euo pipefail
@@ -44,3 +45,4 @@ jobs:
           node tests/config-fixture.mjs
           npm run build:pwa
           NODE_PATH="$RUNNER_TEMP/browser/node_modules" node tests/pwa.cjs dist --configured
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" bash tests/deploy.sh --pwa

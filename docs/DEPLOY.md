@@ -57,6 +57,19 @@ docker run --rm -p 127.0.0.1:8080:8080 starter-example
 ```
 
 Откройте http://127.0.0.1:8080/ и проверьте главную, прямые ссылки и ресурсы.
+Оба адреса `/mock-first` и `/mock-first/` должны сразу вернуть 200 и HTML памятки.
+Для неизвестного адреса вроде `/intake` nginx возвращает 404 с HTML приложения,
+чтобы Vue показал страницу «Страница не найдена». Отсутствующие файлы в
+`/assets/` получают обычный ответ 404 без приложения.
+
+Если добавили в Vue Router страницу без отдельного HTML, явно разрешите её
+в блоке `server` файла `examples/deploy/nginx.conf`. Например, для страницы
+`/orders` добавьте `location = /orders { try_files /index.html =404; }`.
+Для варианта с завершающим слешем добавьте такое же правило для `/orders/`.
+Для офлайн-доступа добавьте нужные пути в `pwa.offlineRoutes` в `project.config.json`.
+Чтобы собрать PWA в Docker, замените `RUN npm run build` в Dockerfile на
+`RUN npm run build:pwa`. Сервис-воркеру нужен HTTPS или localhost.
+
 CI-пример `examples/deploy/github-actions.yml` можно скопировать в
 `.github/workflows/deploy.yml` — по умолчанию он не активирован.
 Он проверяет PR, собирает образ, публикует SHA и latest в GHCR после слияния.
