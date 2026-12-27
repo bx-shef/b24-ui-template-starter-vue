@@ -66,6 +66,28 @@ npm run preview
 
 [Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://starter-vue.templates.bx-shef.by/llms.txt) · [Полная инструкция для агентов](https://starter-vue.templates.bx-shef.by/llms-full.txt)
 
+## Деплой в Битрикс24 Вайбкод
+
+Для шаблона `starter-vue` используйте профиль `catalog`. Добавьте его в корневой `vibecode.json`, сохранив другие профили, и закоммитьте файл. GitHub Action читает конфигурацию из HEAD.
+
+```json
+{
+  "catalog": {
+    "runtime": "static",
+    "directory": "dist",
+    "healthPath": "/"
+  }
+}
+```
+
+На Linux с Node.js 24 выполните `npm ci` и `npm run build`. В корень архива попадает содержимое `dist`. Профиль static не требует команды запуска.
+
+[Скопируйте workflow из Starter](https://github.com/bx-shef/b24-ui-template-starter/blob/343b5c5d4dae949ec00beeef75dd35ca901beb8b/docs/VIBECODE.md#пример-workflow-для-каталога). Сначала проверьте упаковку с выключенным `deploy`. Для отправки в приватное приложение Galaxy укажите VIBE_SERVER_ID и передайте VIBE_API_KEY и полный VIBE_ENV_JSON только защищённому шагу публикации. При обновлении укажите версию снимка в `base`.
+
+После публикации проверьте `/`. Откройте `/mock-first` в новой вкладке и перезагрузите страницу. Должен появиться заголовок «От запроса до первой консультации».
+
+[Быстрый старт](https://vibecode.bitrix24.tech/docs/quickstart) · [Deploy API](https://vibecode.bitrix24.tech/docs/infra/deploy/deploy) · [Секреты приложения](https://vibecode.bitrix24.tech/docs/applications/app-secrets)
+
 ## Источники и другие примеры
 
 [Исходный шаблон](https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643) · [Пример Bitrix24](https://github.com/bitrix24/starter-b24ui-vue/tree/817746bd9dc548f0fa27887fdf27d44430f05f2a)
