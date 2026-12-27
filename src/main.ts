@@ -1,3 +1,4 @@
+import { pageMeta } from './utils/pageMeta'
 import { installTemplateRuntime } from './utils/templateRuntime'
 import './main.css'
 
@@ -18,6 +19,17 @@ const router = createRouter({
     { path: '/mock-first', component: () => import('./pages/intake.vue') },
     { path: '/:pathMatch(.*)*', component: () => import('./pages/not-found.vue') }
   ]
+})
+
+router.afterEach((to, _from, failure) => {
+  if (failure) return
+  const page = pageMeta(to.path)
+  document.title = page.title
+  document.querySelector('meta[name="description"]')?.setAttribute('content', page.description)
+  document.querySelector('meta[property="og:title"]')?.setAttribute('content', page.title)
+  document.querySelector('meta[property="og:description"]')?.setAttribute('content', page.description)
+  document.querySelector('meta[property="og:url"]')?.setAttribute('content', page.url)
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', page.url)
 })
 
 createApp(App).use(router).use(b24ui).mount('#app')

@@ -1,4 +1,4 @@
-import config from '../../project.config.json'
+import config from '../../project.config.json' with { type: 'json' }
 
 interface ProjectLink {
   label: string

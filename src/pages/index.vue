@@ -10,7 +10,7 @@ defineOptions({ name: 'StarterPage' })
   <div>
     <B24PageHero
       orientation="horizontal"
-      :b24ui="{ container: 'lg:items-start', wrapper: 'min-w-0' }"
+      :b24ui="{ container: 'lg:items-start lg:pb-10', wrapper: 'min-w-0' }"
       title="Стартовый шаблон Vue"
       description="Создавайте быстрые и доступные приложения на Vue с готовыми компонентами Bitrix24 UI."
       :links="[{
@@ -36,7 +36,7 @@ defineOptions({ name: 'StarterPage' })
 
     <B24PageSection
       id="features"
-      :b24ui="{ container: 'lg:py-12' }"
+      :b24ui="{ container: 'lg:py-8' }"
       title="Всё для современного приложения на Vue"
       description="Шаблон объединяет инструменты сборки и компоненты Bitrix24 UI, с которыми можно сразу приступить к разработке."
       :features="[{
@@ -66,8 +66,9 @@ defineOptions({ name: 'StarterPage' })
       }]"
     />
 
-    <B24PageSection>
+    <B24PageSection :b24ui="{ container: 'lg:pt-8' }">
       <B24PageCTA
+        :b24ui="{ container: 'lg:py-12' }"
         title="Готовы собрать своё приложение на Vue?"
         description="Откройте инструкцию по установке или возьмите исходный код за основу проекта."
         variant="tinted-alt"

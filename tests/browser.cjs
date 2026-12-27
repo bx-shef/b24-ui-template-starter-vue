@@ -109,9 +109,21 @@ async function verify(browser, width, colorScheme) {
     assert.ok(await source.evaluate(el => parseFloat(getComputedStyle(el).borderTopWidth) >= 1))
     if (width === 1440) {
       const heading = await page.locator('#features h2').boundingBox()
+      const buttons = await fork.boundingBox()
+      const lastFeature = await features.evaluateAll(nodes => Math.max(...nodes.map(el => el.getBoundingClientRect().bottom)))
+      const callToAction = await page.locator('main h2').last().boundingBox()
+      assert.ok(heading.y - buttons.y - buttons.height <= 128)
+      assert.ok(callToAction.y - lastFeature <= 128)
       assert.ok(heading.y + heading.height + await page.evaluate(() => scrollY) <= 900)
     }
     await visit('/mock-first')
+    const url = 'https://starter-vue.templates.bx-shef.by/mock-first'
+    const html = await (await page.request.get(base + '/mock-first')).text()
+    assert.ok(html.includes('<link rel="canonical" href="' + url + '">'))
+    assert.ok(html.includes('<meta property="og:url" content="' + url + '">'))
+    assert.match(await page.title(), /Памятка приёмной/)
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), url)
+    assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), url)
     const confirm = page.getByRole('button', { name: 'Подтвердить готовность' })
     const progress = page.locator('#intake-progress')
     const boxes = page.getByRole('checkbox')
@@ -127,6 +139,8 @@ async function verify(browser, width, colorScheme) {
     await page.getByRole('button', { name: 'Шаблоны Vue' }).click()
     await page.getByRole('menuitemcheckbox', { name: 'Starter Vue' }).click()
     await page.waitForURL(base + '/')
+    await page.waitForFunction(() => document.title.includes('Стартовый шаблон Vue'))
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), new URL('/', url).href)
     assert.deepEqual(errors, [])
     console.log('PASS', width, colorScheme)
   } finally {
