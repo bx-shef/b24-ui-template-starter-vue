@@ -1,5 +1,7 @@
 # Starter Vue · Битрикс24 UI
 
+Стартовый шаблон для разработчиков, которые создают приложения на Vue 3 и Vite с Битрикс24 UI. В проекте уже настроены TypeScript и Tailwind CSS. На главной странице можно скопировать команды запуска, пример компонента или запрос для AI-агента.
+
 [![Starter Vue — готовый шаблон приложения](screenshots/readme-cover.webp)](https://starter-vue.templates.bx-shef.by/)
 
 ![Vue + Vite](https://img.shields.io/badge/Vue%20%2B%20Vite-TypeScript-4B3CD0) ![Node.js](https://img.shields.io/badge/Node.js-24-4B3CD0) [![MIT](https://img.shields.io/badge/license-MIT-4B3CD0)](LICENSE)
@@ -54,7 +56,7 @@ npm run build
 npm run preview
 ```
 
-Для прямых ссылок на клиентские маршруты настройте возврат index.html.
+Для `/mock-first` и `/mock-first/` отдавайте `dist/mock-first/index.html`, чтобы сохранить метаданные памятки. Для остальных клиентских маршрутов без собственного HTML настройте возврат `dist/index.html`.
 
 ## Предпросмотр
 
@@ -62,7 +64,7 @@ npm run preview
 
 ![Стартовый шаблон Vue](screenshots/desktop.png)
 
-[Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://starter-vue.templates.bx-shef.by/llms.txt)
+[Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://starter-vue.templates.bx-shef.by/llms.txt) · [Полная инструкция для агентов](https://starter-vue.templates.bx-shef.by/llms-full.txt)
 
 ## Источники и другие примеры
 
@@ -90,7 +92,7 @@ npm run preview
 
 Пример колонки: `{ "title": "Контакты", "lines": [], "links": [{ "label": "Email", "href": "mailto:contact@example.org" }] }`.
 Заполните реальные данные собственной организации. Обновите также предметный
-контент страниц и `public/llms.txt`. Robots и sitemap главной страницы
+контент страниц, `public/llms.txt` и `public/llms-full.txt`. Robots и sitemap главной страницы
 генерируются из siteUrl при сборке (`npm run site-files`); при добавлении
 индексируемых маршрутов расширьте список sitemap. OG и favicon заменяются
 в `public/` или через конфигурацию.

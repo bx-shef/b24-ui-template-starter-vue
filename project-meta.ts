@@ -11,10 +11,7 @@ const absolute = (path: string) => project.siteUrl ? new URL(path, project.siteU
 
 export const canonical = project.siteUrl ? absolute('/') : ''
 export const metadata = [
-  { name: 'description', content: project.description },
   { name: 'theme-color', content: project.pwa.themeColor },
-  { property: 'og:title', content: project.title },
-  { property: 'og:description', content: project.description },
   { property: 'og:type', content: 'website' },
   { property: 'og:locale', content: 'ru_RU' },
   { property: 'og:site_name', content: project.name },
@@ -24,12 +21,10 @@ export const metadata = [
     { property: 'og:image:height', content: '630' },
     { property: 'og:image:alt', content: project.title },
     { name: 'twitter:card', content: 'summary_large_image' }
-  ] : []),
-  ...(canonical ? [{ property: 'og:url', content: canonical }] : [])
+  ] : [])
 ]
 
 export const links = [
-  ...(canonical ? [{ rel: 'canonical' as const, href: canonical }] : []),
   ...(project.assets.favicon ? [{ rel: 'icon' as const, href: project.assets.favicon }] : []),
   ...(project.assets.appleTouchIcon ? [{ rel: 'apple-touch-icon' as const, href: project.assets.appleTouchIcon }] : [])
 ]
