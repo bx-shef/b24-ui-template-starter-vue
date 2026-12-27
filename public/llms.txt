@@ -6,3 +6,4 @@
 - [Установка](https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/)
 - [Репозиторий](https://github.com/bx-shef/b24-ui-template-starter-vue)
 - [Приёмная юридического бюро](https://starter-vue.templates.bx-shef.by/mock-first)
+- [Полная инструкция для агентов](https://starter-vue.templates.bx-shef.by/llms-full.txt)

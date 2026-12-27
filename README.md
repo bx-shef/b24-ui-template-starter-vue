@@ -56,7 +56,7 @@ npm run build
 npm run preview
 ```
 
-Для прямых ссылок на клиентские маршруты настройте возврат index.html.
+Для `/mock-first` и `/mock-first/` отдавайте `dist/mock-first/index.html`, чтобы сохранить метаданные памятки. Для остальных клиентских маршрутов без собственного HTML настройте возврат `dist/index.html`.
 
 ## Предпросмотр
 
@@ -64,7 +64,7 @@ npm run preview
 
 ![Стартовый шаблон Vue](screenshots/desktop.png)
 
-[Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://starter-vue.templates.bx-shef.by/llms.txt)
+[Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://starter-vue.templates.bx-shef.by/llms.txt) · [Полная инструкция для агентов](https://starter-vue.templates.bx-shef.by/llms-full.txt)
 
 ## Источники и другие примеры
 
@@ -92,7 +92,7 @@ npm run preview
 
 Пример колонки: `{ "title": "Контакты", "lines": [], "links": [{ "label": "Email", "href": "mailto:contact@example.org" }] }`.
 Заполните реальные данные собственной организации. Обновите также предметный
-контент страниц и `public/llms.txt`. Robots и sitemap главной страницы
+контент страниц, `public/llms.txt` и `public/llms-full.txt`. Robots и sitemap главной страницы
 генерируются из siteUrl при сборке (`npm run site-files`); при добавлении
 индексируемых маршрутов расширьте список sitemap. OG и favicon заменяются
 в `public/` или через конфигурацию.
