@@ -95,30 +95,36 @@ function confirmIntake() {
         variant="tinted-alt"
       >
         <template #body>
-          <B24CheckboxGroup
-            v-model="selected"
-            :items="checklist"
-            :disabled="handedOver"
-            legend="Памятка приёмной"
-            class="mx-auto max-w-lg text-start"
-          />
-          <p class="mt-3" role="status">
-            {{
-              handedOver
-                ? 'Карточка готова к передаче юристу.'
-                : 'Проверено ' + selected.length + ' из ' + checklist.length
-            }}
-          </p>
+          <div class="mx-auto max-w-lg text-start">
+            <B24CheckboxGroup
+              v-model="selected"
+              :items="checklist"
+              :disabled="handedOver"
+              legend="Памятка приёмной"
+              :b24ui="{ legend: 'text-base font-semibold' }"
+            />
+            <p id="intake-progress" class="mt-3" role="status">
+              {{
+                handedOver
+                  ? 'Карточка готова к передаче юристу.'
+                  : complete
+                    ? 'Все пункты проверены. Подтвердите готовность.'
+                    : 'Проверено ' + selected.length + ' из ' + checklist.length + '. Чтобы продолжить, отметьте все пункты.'
+              }}
+            </p>
+          </div>
         </template>
         <template #links>
           <B24Button
             color="air-primary"
             label="Подтвердить готовность"
+            aria-describedby="intake-progress"
             :disabled="!complete || handedOver"
             @click="confirmIntake"
           />
           <B24Button
             color="air-secondary"
+            class="starter-source-link"
             label="CRM в Битрикс24"
             to="https://www.bitrix24.ru/features/crm/"
           />
@@ -140,6 +146,7 @@ function confirmIntake() {
           },
           ...(sourceUrl ? [{
             label: 'Исходный код шаблона',
+            class: 'starter-source-link',
             to: sourceUrl,
             target: '_blank',
             color: 'air-secondary' as const,

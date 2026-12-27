@@ -1,5 +1,7 @@
 # Starter Vue · Битрикс24 UI
 
+Стартовый шаблон для разработчиков, которые создают приложения на Vue 3 и Vite с Битрикс24 UI. В проекте уже настроены TypeScript и Tailwind CSS. На главной странице можно скопировать команды запуска, пример компонента или запрос для AI-агента.
+
 [![Starter Vue — готовый шаблон приложения](screenshots/readme-cover.webp)](https://starter-vue.templates.bx-shef.by/)
 
 ![Vue + Vite](https://img.shields.io/badge/Vue%20%2B%20Vite-TypeScript-4B3CD0) ![Node.js](https://img.shields.io/badge/Node.js-24-4B3CD0) [![MIT](https://img.shields.io/badge/license-MIT-4B3CD0)](LICENSE)

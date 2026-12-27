@@ -26,6 +26,7 @@ defineOptions({ name: 'StarterPage' })
         to: forkUrl,
         target: '_blank',
         icon: starterIcons.github,
+        b24ui: { leadingIcon: 'size-5!' },
         size: 'xl' as const,
         color: 'air-secondary' as const
       }] : [])]"
@@ -35,6 +36,7 @@ defineOptions({ name: 'StarterPage' })
 
     <B24PageSection
       id="features"
+      :b24ui="{ container: 'lg:py-12' }"
       title="Всё для современного приложения на Vue"
       description="Шаблон объединяет инструменты сборки и компоненты Bitrix24 UI, с которыми можно сразу приступить к разработке."
       :features="[{
@@ -78,6 +80,7 @@ defineOptions({ name: 'StarterPage' })
           color: 'air-primary'
         }, ...(sourceUrl ? [{
           label: 'Открыть на GitHub',
+          class: 'starter-source-link',
           to: sourceUrl,
           target: '_blank',
           icon: starterIcons.github,

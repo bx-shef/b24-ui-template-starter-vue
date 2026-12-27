@@ -1,0 +1,33 @@
+# Стартовый шаблон Vue · Bitrix24 UI
+
+Стартовая страница Vue и Vite с TypeScript. Главная показывает возможности шаблона и ведёт к установке и исходному коду. Дополнительный сценарий юридического бюро доступен отдельно.
+
+- [Стартовая страница](https://starter-vue.templates.bx-shef.by/)
+- [Установка](https://b24-ui.bx-shef.by/docs/getting-started/installation/vue/)
+- [Репозиторий](https://github.com/bx-shef/b24-ui-template-starter-vue)
+- [Приёмная юридического бюро](https://starter-vue.templates.bx-shef.by/mock-first)
+
+## Как запустить проект
+
+Стартовый шаблон для разработчиков, которые создают приложения на Vue 3 и Vite с Битрикс24 UI. В проекте уже настроены TypeScript и Tailwind CSS. На главной странице можно скопировать команды запуска, пример компонента или запрос для AI-агента.
+
+Нужны Node.js 24 и npm. Скопируйте репозиторий и запустите сервер разработки.
+
+```sh
+git clone --branch main https://github.com/bx-shef/b24-ui-template-starter-vue.git
+cd b24-ui-template-starter-vue
+npm ci
+npm run dev
+```
+
+## Где вносить изменения
+
+- В AGENTS.md описаны правила проекта и проверки перед отправкой изменений.
+- В project.config.json задаются название, адрес сайта, ссылки и настройки PWA. После изменения адреса выполните npm run site-files.
+- Главная страница находится в src/pages/index.vue, вкладки с примерами — в src/components/StarterCodePanel.vue.
+- Общие стили находятся в src/main.css. Проверьте обе темы и узкие экраны.
+- В src/pages/intake.vue находится учебная памятка юридического бюро. Откройте /mock-first и отметьте три пункта. Подтверждение меняет состояние страницы, данные юристу не отправляются.
+
+## Проверки
+
+Выполните npm run lint, npm run typecheck и npm run build. Проверьте переходы к документации, переключение темы и копирование текста из всех трёх вкладок. Для отдельной сборки с поддержкой PWA используйте npm run build:pwa.
