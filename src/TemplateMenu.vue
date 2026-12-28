@@ -14,7 +14,7 @@ const items = [
   <B24DropdownMenu v-slot="{ open }" :modal="false" :items="items" :content="{ align: 'start' }" size="xs">
     <B24Button
       label="Starter"
-      aria-label="Шаблоны Vue"
+      aria-label="Starter — Шаблоны Vue"
       color="air-secondary"
       :trailing-icon="starterIcons.chevron"
       size="xs"
