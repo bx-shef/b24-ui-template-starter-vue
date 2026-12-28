@@ -6,7 +6,7 @@
 
 Стартовая страница Vue и пример обработки обращения. Скопируйте промпт на вкладке «AI», проверьте содержимое буфера. Откройте меню шаблонов клавишей Enter и закройте Escape. В разделе /intake проверьте чек-лист обращения.
 
-[Публичное демо](https://starter-vue.templates.bx-shef.by/) · [Браузерная проверка](../tests/browser.cjs)
+[Оригинал Nuxt UI для сравнения](https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643) · [Публичное демо](https://starter-vue.templates.bx-shef.by/) · [Браузерная проверка](../tests/browser.cjs)
 
 ## Архитектура и зависимости
 
@@ -26,16 +26,17 @@ Vue 3 и Vite. [Маршруты](../src/pages/) и [компоненты](../sr
 npm run lint
 npm run typecheck
 npm run build
-npm run build:pwa
 ```
 
 Для просмотра сборки используйте `npm run preview`. Настройка браузера и запуск тестов описаны в [CI](../.github/workflows/verify.yml).
+
+После проверки обычной сборки остановите предпросмотр. Выполните `npm run build:pwa` и раздайте содержимое `dist` отдельным статическим HTTP-сервером.
 
 ## Работа с репозиторием и выкладка
 
 Создайте ветку от актуальной `main`. Следуйте [правилам проекта](../AGENTS.md), приложите результаты проверки к PR. После ревью и успешного CI изменения попадают в `main`.
 
-[Template images](https://github.com/bx-shef/b24-ui/actions/workflows/template-images.yml) собирает демо из `main` по [каталогу](https://github.com/bx-shef/b24-ui/blob/main/docs/content/templates.yml). В [манифесте стенда](https://starter-vue.templates.bx-shef.by/template-build.json) сравните `sourceSha` с [последним коммитом](https://github.com/bx-shef/b24-ui-template-starter-vue/commits/main/). Поле `runId` указывает на запуск сборки в b24-ui. При расхождении проверьте [порядок выкладки](https://github.com/bx-shef/b24-ui/blob/main/deploy/templates/README.md). Обновлять SHA вручную не требуется.
+[Template images](https://github.com/bx-shef/b24-ui/actions/workflows/template-images.yml) собирает демо из `main` по [каталогу](https://github.com/bx-shef/b24-ui/blob/main/docs/content/templates.yml). Сборка заменяет [локальную заготовку](../template-build.json). В [манифесте стенда](https://starter-vue.templates.bx-shef.by/template-build.json) сравните `sourceSha` с [последним коммитом](https://github.com/bx-shef/b24-ui-template-starter-vue/commits/main/). Поле `runId` указывает на запуск сборки в b24-ui. При расхождении проверьте [порядок выкладки](https://github.com/bx-shef/b24-ui/blob/main/deploy/templates/README.md). Обновлять SHA вручную не требуется.
 
 ## Открытые задачи
 
