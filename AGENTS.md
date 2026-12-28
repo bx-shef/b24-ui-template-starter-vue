@@ -1,3 +1,5 @@
+[Карта проекта](docs/project-map.md)
+
 # Работа с Starter Vue
 
 Репозиторий содержит стартовую страницу Vue с меню, ссылками и переключением темы. Оригинал и фиксированная ревизия доступны в [Nuxt UI](https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643).
