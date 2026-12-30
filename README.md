@@ -2,6 +2,8 @@
 
 # Starter Vue · Bitrix24 UI
 
+[![Поддерживается деплой в Битрикс24 Вайбкод](https://img.shields.io/badge/%D0%91%D0%B8%D1%82%D1%80%D0%B8%D0%BA%D1%8124-%D0%92%D0%B0%D0%B9%D0%B1%D0%BA%D0%BE%D0%B4-147D93)](docs/VIBECODE.md#github-actions)
+
 Стартовый шаблон для разработчиков, которые создают приложения на Vue 3 и Vite с Bitrix24 UI. В проекте уже настроены TypeScript и Tailwind CSS. На главной странице можно скопировать команды запуска, пример компонента или запрос для AI-агента.
 
 [![Starter Vue — готовый шаблон приложения](screenshots/readme-cover.webp)](https://starter-vue.templates.bx-shef.by/)
@@ -68,28 +70,6 @@ npm run preview
 
 [Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://starter-vue.templates.bx-shef.by/llms.txt) · [Полная инструкция для агентов](https://starter-vue.templates.bx-shef.by/llms-full.txt)
 
-## Деплой в Битрикс24 Вайбкод
-
-Для шаблона `starter-vue` используйте профиль `catalog`. Добавьте его в корневой `vibecode.json`, сохранив другие профили, и закоммитьте файл. GitHub Action читает конфигурацию из HEAD.
-
-```json
-{
-  "catalog": {
-    "runtime": "static",
-    "directory": "dist",
-    "healthPath": "/"
-  }
-}
-```
-
-На Linux с Node.js 24 выполните `npm ci` и `npm run build`. В корень архива попадает содержимое `dist`. Профиль static не требует команды запуска.
-
-[Скопируйте workflow из Starter](https://github.com/bx-shef/b24-ui-template-starter/blob/343b5c5d4dae949ec00beeef75dd35ca901beb8b/docs/VIBECODE.md#пример-workflow-для-каталога). Сначала проверьте упаковку с выключенным `deploy`. Для отправки в приватное приложение Galaxy укажите VIBE_SERVER_ID и передайте VIBE_API_KEY и полный VIBE_ENV_JSON только защищённому шагу публикации. При обновлении укажите версию снимка в `base`.
-
-После публикации проверьте `/`. Откройте `/mock-first` в новой вкладке и перезагрузите страницу. Должен появиться заголовок «От запроса до первой консультации».
-
-[Быстрый старт](https://vibecode.bitrix24.tech/docs/quickstart) · [Deploy API](https://vibecode.bitrix24.tech/docs/infra/deploy/deploy) · [Секреты приложения](https://vibecode.bitrix24.tech/docs/applications/app-secrets)
-
 ## Источники и другие примеры
 
 [Исходный шаблон](https://github.com/nuxt-ui-templates/starter-vue/tree/8f4678d7fccdb78cf2282f4e6f85201eb76bc643) · [Пример Bitrix24](https://github.com/bitrix24/starter-b24ui-vue/tree/817746bd9dc548f0fa27887fdf27d44430f05f2a)
@@ -155,6 +135,14 @@ PWA работает для корневого пути домена. При о�
 кеширования под архитектуру проекта и используйте PWA лишь после её проверки.
 
 ## Развёртывание
+
+### Битрикс24 Вайбкод
+
+1. [Настройте доступ к серверу](docs/VIBECODE.md#github-actions) один раз.
+2. В GitHub откройте **Actions → Вайбкод → Run workflow** и выберите `main`.
+3. После успешного запуска откройте приложение в кабинете Вайбкода.
+
+### Другие способы размещения
 
 - Битрикс24 Вайбкод — [официальный быстрый старт](https://vibecode.bitrix24.tech/docs/quickstart) и [публикация в каталоге](https://apidocs.bitrix24.ru/ai-tools/vibecode-tools.html#catalog).
 - Своя инфраструктура с Docker или статическим/Node-хостингом — [справочные команды и CI/CD](docs/DEPLOY.md).
