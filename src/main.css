@@ -62,3 +62,6 @@ body { color: var(--ui-color-base-1); }
 .starter-main .starter-source-link {
   border: 1px solid currentColor;
 }
+
+main [data-slot="features"] [data-slot="title"],
+main [role="tab"] [data-slot="label"] { color: var(--ui-color-base-1); }
