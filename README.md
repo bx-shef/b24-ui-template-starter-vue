@@ -2,6 +2,8 @@
 
 # Starter Vue · Bitrix24 UI
 
+[![Поддерживается деплой в Битрикс24 Вайбкод](https://img.shields.io/badge/%D0%91%D0%B8%D1%82%D1%80%D0%B8%D0%BA%D1%8124-%D0%92%D0%B0%D0%B9%D0%B1%D0%BA%D0%BE%D0%B4-147D93)](docs/VIBECODE.md#github-actions)
+
 Стартовый шаблон для разработчиков, которые создают приложения на Vue 3 и Vite с Bitrix24 UI. В проекте уже настроены TypeScript и Tailwind CSS. На главной странице можно скопировать команды запуска, пример компонента или запрос для AI-агента.
 
 [![Starter Vue — готовый шаблон приложения](screenshots/readme-cover.webp)](https://starter-vue.templates.bx-shef.by/)
@@ -133,6 +135,14 @@ PWA работает для корневого пути домена. При о�
 кеширования под архитектуру проекта и используйте PWA лишь после её проверки.
 
 ## Развёртывание
+
+### Битрикс24 Вайбкод
+
+1. [Настройте доступ к серверу](docs/VIBECODE.md#github-actions) один раз.
+2. В GitHub откройте **Actions → Вайбкод → Run workflow** и выберите `main`.
+3. После успешного запуска откройте приложение в кабинете Вайбкода.
+
+### Другие способы размещения
 
 - Битрикс24 Вайбкод — [официальный быстрый старт](https://vibecode.bitrix24.tech/docs/quickstart) и [публикация в каталоге](https://apidocs.bitrix24.ru/ai-tools/vibecode-tools.html#catalog).
 - Своя инфраструктура с Docker или статическим/Node-хостингом — [справочные команды и CI/CD](docs/DEPLOY.md).
